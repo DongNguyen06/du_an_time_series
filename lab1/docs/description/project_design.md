@@ -36,7 +36,7 @@
 
 ## 4. WHEN — Trình tự thực hiện
 
-1. **Bước 1:** Chuẩn bị cây thư mục `du_an/lab1/` và đặt dữ liệu gốc tại `data/raw/AirPassengers.csv`.
+1. **Bước 1:** Chuẩn bị cây thư mục `du_an_time_series/lab1/` và đặt dữ liệu gốc tại `data/raw/AirPassengers.csv`.
 2. **Bước 2:** Viết tài liệu mô tả (`project_description.md`) và thiết kế (`project_design.md`).
 3. **Bước 3:** Cài đặt các hàm phân tích & vẽ biểu đồ cho Bài 1–5 (`scripts/ts_analysis.py`).
 4. **Bước 4:** Cài đặt hàm dựng báo cáo HTML tự chứa 7 mục (`scripts/build_report.py`).
@@ -47,7 +47,7 @@
 ## 5. WHERE — Cây thư mục
 
 ```text
-du_an/lab1/
+du_an_time_series/lab1/
 ├── data/raw/AirPassengers.csv           # Dữ liệu gốc (chỉ đọc)
 ├── docs/
 │   ├── description/

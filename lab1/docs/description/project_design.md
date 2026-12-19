@@ -38,8 +38,8 @@
 
 1. **Bước 1:** Chuẩn bị cây thư mục `du_an_time_series/lab1/` và đặt dữ liệu gốc tại `data/raw/AirPassengers.csv`.
 2. **Bước 2:** Viết tài liệu mô tả (`project_description.md`) và thiết kế (`project_design.md`).
-3. **Bước 3:** Cài đặt các hàm phân tích & vẽ biểu đồ cho Bài 1–5 (`scripts/ts_analysis.py`).
-4. **Bước 4:** Cài đặt hàm dựng báo cáo HTML tự chứa 7 mục (`scripts/build_report.py`).
+3. **Bước 3:** Chia nhóm cài đặt riêng 5 module phân tích & vẽ biểu đồ (`scripts/bai1_acf_pacf.py` → `scripts/bai5_visualization.py`).
+4. **Bước 4:** Cài đặt module dựng báo cáo HTML tự chứa 7 mục (`scripts/bai6_report.py`).
 5. **Bước 5:** Chạy toàn trình bằng `scripts/run_lab1.py`, kiểm tra log, ảnh, báo cáo HTML và cập nhật số liệu thực tế vào mục 6 bên dưới.
 
 ---
@@ -57,9 +57,13 @@ du_an_time_series/lab1/
 │   └── report/bao_cao_lab1.html         # Báo cáo HTML 7 mục tự chứa (Base64)
 ├── logs/lab1_run.log                    # Nhật ký thực thi & tóm tắt số liệu
 └── scripts/
-    ├── ts_analysis.py                   # Các hàm phân tích & vẽ Bài 1–5
-    ├── build_report.py                  # Hàm dựng báo cáo HTML Bài 6
-    └── run_lab1.py                      # Kịch bản chạy toàn bộ pipeline
+    ├── bai1_acf_pacf.py                 # Bài 1: Tải dữ liệu & ACF/PACF (40 lags)
+    ├── bai2_white_noise.py              # Bài 2: White Noise (1.000 điểm) vs AirPassengers
+    ├── bai3_decomposition.py            # Bài 3: Phân rã Classical Multiplicative & ACF phần dư
+    ├── bai4_data_quality.py             # Bài 4: Missing (ffill vs interpolation) & Outliers
+    ├── bai5_visualization.py            # Bài 5: Rolling mean/std, Seasonal plot & Heatmap
+    ├── bai6_report.py                   # Bài 6: Dựng báo cáo HTML 7 mục (nhúng Base64)
+    └── run_lab1.py                      # Kịch bản tổng hợp chạy lần lượt Bài 1 → Bài 6
 ```
 ---
 
@@ -73,4 +77,4 @@ du_an_time_series/lab1/
    - *Missing:* Trên bản sao, tạo `NaN` giả lập (gồm thiếu lẻ và thiếu đoạn ngắn) ➔ `isna().sum()` ➔ điền bằng `ffill` và `interpolate(method='time')`, tính MAE/RMSE so với giá trị gốc ➔ xuất `06_missing_handling.png`.
    - *Outliers:* Kiểm tra dữ liệu gốc bằng Rolling mean/std (`window=12`), Z-score, IQR; đồng thời chèn 1–2 điểm spike giả lập trên bản sao, phát hiện bằng Rolling và xử lý bằng nội suy/trung vị cửa sổ ➔ xuất `07_outliers_before_after.png`.
 5. **Bài 5 (Trực quan hóa):** Vẽ chuỗi gốc kèm Rolling mean & Rolling std (`window=12`), Seasonal plot theo tháng (1–12), và Heatmap (`month × year`) ➔ xuất `08_rolling_mean_std.png`, `09_seasonal_plot.png`, `10_heatmap_seasonality.png`.
-6. **Bài 6 (Báo cáo HTML):** `build_report.py` mã hóa Base64 toàn bộ 10 ảnh PNG và kết xuất đủ 7 mục báo cáo vào `docs/report/bao_cao_lab1.html`.
+6. **Bài 6 (Báo cáo HTML):** `bai6_report.py` mã hóa Base64 toàn bộ 10 ảnh PNG và kết xuất đủ 7 mục báo cáo vào `docs/report/bao_cao_lab1.html`.

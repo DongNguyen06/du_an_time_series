@@ -1,0 +1,39 @@
+2026-12-23 09:40:58 | INFO | === BẮT ĐẦU CHẠY TOÀN TRÌNH LAB 1 (6 MODULE TÁCH RIÊNG) ===
+2026-12-23 09:40:58 | INFO | Dữ liệu đầu vào: D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab1\data\raw\AirPassengers.csv
+2026-12-23 09:40:59 | INFO | Bài 1 hoàn thành: đã xuất 2 biểu đồ vào D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab1\docs\images
+2026-12-23 09:40:59 | INFO | [BÀI TẬP 1 - DATASET] shape=[144, 2] | cols=['Month', '#Passengers'] | missing={'Month': 0, '#Passengers': 0} | 1949-01 -> 1960-12 (144 tháng, freq=MS)
+2026-12-23 09:40:59 | INFO | [BÀI TẬP 1 - THỐNG KÊ] min=104.00 (1949-11) | max=622.00 (1960-07) | mean=280.30 | std=119.97 | median=265.50
+2026-12-23 09:40:59 | INFO | [BÀI TẬP 1 - head(5)]:
+     Month  #Passengers
+1949-01-01          112
+1949-02-01          118
+1949-03-01          132
+1949-04-01          129
+1949-05-01          121
+2026-12-23 09:40:59 | INFO | [BÀI TẬP 1 - info()]:
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 144 entries, 1949-01-01 to 1960-12-01
+Freq: MS
+Data columns (total 1 columns):
+ #   Column       Non-Null Count  Dtype
+---  ------       --------------  -----
+ 0   #Passengers  144 non-null    int64
+dtypes: int64(1)
+memory usage: 2.2 KB
+2026-12-23 09:40:59 | INFO | [BÀI TẬP 1 - ACF/PACF] lags=40 | ACF vượt 95% (Bartlett): 14/40 | PACF vượt 95%: 6/40 | Top 5 PACF: [(1, 0.948), (13, -0.5397), (9, 0.2325), (2, -0.2294), (11, 0.1713)]
+2026-12-23 09:40:59 | INFO | [BÀI TẬP 1 - ACF tiêu biểu] {'1': 0.948, '2': 0.8756, '3': 0.8067, '6': 0.6817, '12': 0.7604, '13': 0.7127, '24': 0.5322, '36': 0.337}
+2026-12-23 09:40:59 | INFO | Bài 2 hoàn thành: đã xuất 1 biểu đồ vào D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab1\docs\images
+2026-12-23 09:40:59 | INFO | [BÀI TẬP 2 - WHITE NOISE] n=1000, seed=42 | mean=-0.0289, std=0.9892 | vượt 95%: 1/40 (±0.0620) | Ljung-Box(40) p=0.5603
+2026-12-23 09:40:59 | INFO | [BÀI TẬP 2 - AIRPASSENGERS] vượt 95% (±0.1633): 40/40 | ACF(1)=0.9480, ACF(12)=0.7604 | Ljung-Box(40) Q=1912.4, p=0.00e+00
+2026-12-23 09:41:00 | INFO | [BÀI TẬP 3 - DECOMPOSITION] Trend: 126.79 -> 475.04 (+274.66%) | Seasonal: đỉnh T7 (1.2266), đáy T11 (0.8012), biên độ 42.54%
+2026-12-23 09:41:00 | INFO | [BÀI TẬP 3 - RESIDUAL] mean=0.9982, std=0.0334 | vượt 95% (±0.1706): 15/36 | Ljung-Box p(12)=1.95e-14, p(24)=2.68e-20
+2026-12-23 09:41:01 | INFO | Bài 4 hoàn thành: đã xuất 2 biểu đồ vào D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab1\docs\images
+2026-12-23 09:41:01 | INFO | [BÀI TẬP 4 - MISSING] raw isna().sum()=0 | giả lập=7 (['1949-11', '1951-02', '1953-08', '1953-09', '1953-10', '1955-09', '1959-01']) | ffill MAE=23.71 RMSE=28.30 | interp MAE=14.82 RMSE=16.78
+2026-12-23 09:41:01 | INFO | [BÀI TẬP 4 - OUTLIERS GỐC] Z-score(|z|>3)=0 (max|z|=2.848) | IQR=0 (bounds=[-90.75, 631.25]) | Rolling(w=12)=0
+2026-12-23 09:41:01 | INFO | [BÀI TẬP 4 - OUTLIERS GIẢ LẬP ×1.6] Z-score=[] | IQR=[] | Rolling=['1952-05', '1957-05'] | cleaned MAE=22.80
+2026-12-23 09:41:02 | INFO | Bài 5 hoàn thành: đã xuất 3 biểu đồ vào D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab1\docs\images
+2026-12-23 09:41:02 | INFO | [BÀI TẬP 5 - TRỰC QUAN HÓA] TB 1949=126.67 -> 1960=476.17 (gấp 3.76x, CAGR=12.79%) | Rolling mean 126.67 -> 476.17 | std 13.72 -> 77.74
+2026-12-23 09:41:02 | INFO | [BÀI TẬP 5 - MÙA VỤ & YOY] Cao điểm T7 (351.33), T8 (351.08) | Thấp điểm T11 (232.83) | YoY chậm nhất 1958 (+3.42%)
+2026-12-23 09:41:02 | INFO | Bài 6 hoàn thành: đã xuất báo cáo HTML tại D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab1\docs\report\bao_cao_lab1.html (2706.0 KB)
+2026-12-23 09:41:02 | INFO | [BÀI TẬP 6 - BÁO CÁO HTML] D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab1\docs\report\bao_cao_lab1.html (2706.0 KB)
+2026-12-23 09:41:02 | INFO | === HOÀN TẤT TOÀN BỘ LAB 1 TRONG 4.03 GIÂY ===

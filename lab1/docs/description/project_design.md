@@ -67,14 +67,13 @@ du_an_time_series/lab1/
 ```
 ---
 
-## 6. HOW — Chi tiết triển khai từng bước
+## 6. HOW — Chi tiết triển khai từng bước (kèm số liệu thực đo)
 
-
-1. **Bài 1 (ACF/PACF):** Đọc `data/raw/AirPassengers.csv` (`Month` làm `DatetimeIndex`, cột giá trị `#Passengers`) ➔ kiểm tra `head`/`info`, tính và vẽ ACF/PACF đến `40` lags ➔ xuất `01_raw_series.png`, `02_acf_pacf.png`.
-2. **Bài 2 (White Noise):** Sinh `1.000` điểm $N(0, 1)$ với `seed` cố định ➔ vẽ đối chiếu ACF của White Noise và `AirPassengers` (ngưỡng 95%, `lags=40`) ➔ xuất `03_white_noise_vs_ap.png`.
-3. **Bài 3 (Phân rã):** Chạy `seasonal_decompose(..., model='multiplicative', period=12)` ➔ vẽ 4 thành phần + vẽ ACF phần dư (bỏ `NaN` ở biên) ➔ xuất `04_decomposition.png`, `05_residual_acf.png`.
-4. **Bài 4 (Chất lượng dữ liệu):**
-   - *Missing:* Trên bản sao, tạo `NaN` giả lập (gồm thiếu lẻ và thiếu đoạn ngắn) ➔ `isna().sum()` ➔ điền bằng `ffill` và `interpolate(method='time')`, tính MAE/RMSE so với giá trị gốc ➔ xuất `06_missing_handling.png`.
-   - *Outliers:* Kiểm tra dữ liệu gốc bằng Rolling mean/std (`window=12`), Z-score, IQR; đồng thời chèn 1–2 điểm spike giả lập trên bản sao, phát hiện bằng Rolling và xử lý bằng nội suy/trung vị cửa sổ ➔ xuất `07_outliers_before_after.png`.
-5. **Bài 5 (Trực quan hóa):** Vẽ chuỗi gốc kèm Rolling mean & Rolling std (`window=12`), Seasonal plot theo tháng (1–12), và Heatmap (`month × year`) ➔ xuất `08_rolling_mean_std.png`, `09_seasonal_plot.png`, `10_heatmap_seasonality.png`.
-6. **Bài 6 (Báo cáo HTML):** `bai6_report.py` mã hóa Base64 toàn bộ 10 ảnh PNG và kết xuất đủ 7 mục báo cáo vào `docs/report/bao_cao_lab1.html`.
+1. **Bài 1 (`bai1_acf_pacf.py`):** Đọc `data/raw/AirPassengers.csv` (`144` tháng, `1949-01 → 1960-12`, `min = 104`, `max = 622`, `mean = 280.30`, `std = 119.97`, `0` thiếu) ➔ tính ACF/PACF đến `40` lags: `14/40` lag ACF (Bartlett) và `6/40` lag PACF vượt ngưỡng 95% (`ACF(1) = 0.9480`, `ACF(12) = 0.7604`, `PACF(1) = 0.9480`, `PACF(13) = -0.5397`) ➔ xuất `01_raw_series.png`, `02_acf_pacf.png`.
+2. **Bài 2 (`bai2_white_noise.py`):** Sinh `1.000` điểm $N(0, 1)$ (`seed = 42`, `mean = -0.0289`, `std = 0.9892`) ➔ chỉ `1/40` lag vượt ngưỡng cố định 95% (`±0.0620`, Ljung-Box `p = 0.5603`), trong khi `AirPassengers` có `40/40` lag vượt ngưỡng (`±0.1633`, Ljung-Box `Q = 1912.4`, `p < 0.0001`) ➔ xuất `03_white_noise_vs_ap.png`.
+3. **Bài 3 (`bai3_decomposition.py`):** Chạy `seasonal_decompose(..., model='multiplicative', period=12)` ➔ Trend tăng `126.79 → 475.04` (`+274.66%`); Seasonal đỉnh Tháng `7` (`1.2266`), đáy Tháng `11` (`0.8012`, biên độ `42.54%`); Residual (`mean = 0.9982`, `std = 0.0334`) còn `15/36` lag vượt ngưỡng cố định `±0.1706` và Ljung-Box `p(12) = 1.95e-14`, `p(24) = 2.68e-20` ➔ xuất `04_decomposition.png`, `05_residual_acf.png`.
+4. **Bài 4 (`bai4_data_quality.py`):**
+   - *Missing:* Giả lập `7` điểm `NaN` (`4` điểm lẻ + `1` đoạn 3 tháng `1953-08 → 1953-10`) ➔ `ffill` đạt `MAE = 23.71`, `RMSE = 28.30`; `interpolate(method='time')` vượt trội với `MAE = 14.82`, `RMSE = 16.78` ➔ xuất `06_missing_handling.png`.
+   - *Outliers:* Dữ liệu gốc ghi nhận `0` outlier theo cả 3 cách (Z-score, IQR, Rolling `w=12`); trên bản sao chèn `2` spike (`1952-05`, `1957-05`, `×1.6`), Z-score & IQR bỏ sót (`0/2`) còn Rolling (12 tháng láng giềng, `±3·std`) bắt chính xác `2/2`, sau nội suy đạt `MAE = 22.80` ➔ xuất `07_outliers_before_after.png`.
+5. **Bài 5 (`bai5_visualization.py`):** Trung bình năm tăng `126.67 (1949) → 476.17 (1960)` (`3.76×`, `CAGR = 12.79%`); Rolling (`window = 12`) có mean `126.67 → 476.17`, std `13.72 → 77.74`; cao điểm Tháng `7` (`351.33`) & `8` (`351.08`), thấp điểm Tháng `11` (`232.83`), năm tăng YoY chậm nhất là `1958` (`+3.42%`) ➔ xuất `08_rolling_mean_std.png`, `09_seasonal_plot.png`, `10_heatmap_seasonality.png`.
+6. **Bài 6 (`bai6_report.py` & `run_lab1.py`):** Chạy 1 lệnh `python lab1/scripts/run_lab1.py` gọi nối tiếp 6 module, ghi nhật ký vào `logs/lab1_run.log`, mã hóa Base64 đủ `10` ảnh PNG và xuất báo cáo HTML 7 mục tại `docs/report/bao_cao_lab1.html`.

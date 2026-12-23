@@ -7,7 +7,7 @@ Kho lưu trữ các bài thực hành môn **Phân tích dữ liệu chuỗi th�
 | Thư mục | Tên dự án | Tài liệu |
 | :--- | :--- | :--- |
 | [`lab1/`](lab1/) | Khám phá đặc tính dữ liệu chuỗi thời gian (`AirPassengers`) | [Mô tả](lab1/docs/description/project_description.md) · [Thiết kế](lab1/docs/description/project_design.md) |
-| `lab2/` | *(Đang cập nhật)* | — |
+| [`lab2/`](lab2/) | Kiểm định ADF & Chuẩn bị mô hình ARIMA/SARIMA (`a10`, `AirPassengers`) | [Mô tả](lab2/docs/description/project_description.md) · [Thiết kế](lab2/docs/description/project_design.md) |
 | `lab3/` | *(Đang cập nhật)* | — |
 | `lab4/` | *(Đang cập nhật)* | — |
 
@@ -16,7 +16,15 @@ Kho lưu trữ các bài thực hành môn **Phân tích dữ liệu chuỗi th�
 ```text
 du_an_time_series/
 ├── README.md
-└── lab1/
+├── lab1/
+│   ├── data/raw/
+│   ├── docs/
+│   │   ├── description/
+│   │   ├── images/
+│   │   └── report/
+│   ├── logs/
+│   └── scripts/
+└── lab2/
     ├── data/raw/
     ├── docs/
     │   ├── description/

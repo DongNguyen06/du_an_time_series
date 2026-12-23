@@ -130,7 +130,7 @@ def run(
     ]
 
     missing_img = out_dir / "06_missing_handling.png"
-    fig, axes = plt.subplots(2, 1, figsize=(12, 7.4))
+    fig, axes = plt.subplots(3, 1, figsize=(12, 10.6))
 
     axes[0].plot(series.index, series.values, color="#999999", linestyle="--", linewidth=1.2, label="Dữ liệu gốc")
     axes[0].plot(s_missing.index, s_missing.values, color="#1f77b4", linewidth=1.8, label="Chuỗi bị thiếu (NaN)")
@@ -143,15 +143,28 @@ def run(
     axes[0].grid(True, linestyle="--", alpha=0.35)
     axes[0].legend(loc="upper left")
 
-    zoom = slice("1952-11-01", "1954-06-01")
-    axes[1].plot(series.loc[zoom].index, series.loc[zoom].values, color="#222222", linestyle="--", marker="o", markersize=4, label="Giá trị thật")
-    axes[1].plot(s_ffill.loc[zoom].index, s_ffill.loc[zoom].values, color="#ff7f0e", linewidth=2, marker="s", markersize=4, label=f"Forward-fill (MAE={ffill_mae:.2f})")
-    axes[1].plot(s_interp.loc[zoom].index, s_interp.loc[zoom].values, color="#2ca02c", linewidth=2, marker="^", markersize=4, label=f"Interpolation (MAE={interp_mae:.2f})")
-    axes[1].set_title("Sau xử lý Missing (phóng to đoạn thiếu 3 tháng liên tiếp 1953-08 → 1953-10)", fontweight="bold")
-    axes[1].set_xlabel("Thời gian")
+    axes[1].plot(series.index, series.values, color="#999999", linestyle="--", linewidth=1.1, label="Dữ liệu gốc")
+    axes[1].plot(s_ffill.index, s_ffill.values, color="#ff7f0e", linewidth=1.6, alpha=0.9, label=f"Forward-fill (MAE={ffill_mae:.2f})")
+    axes[1].plot(s_interp.index, s_interp.values, color="#2ca02c", linewidth=1.6, alpha=0.9, label=f"Interpolation (MAE={interp_mae:.2f})")
+    axes[1].scatter(missing_dates, ffill_m.values, color="#ff7f0e", marker="s", s=38, zorder=5, label=f"{sim_missing_count} điểm điền Forward-fill")
+    axes[1].scatter(missing_dates, interp_m.values, color="#2ca02c", marker="^", s=46, zorder=6, label=f"{sim_missing_count} điểm điền Interpolation")
+    axes[1].set_title(
+        f"Sau xử lý Missing (toàn chuỗi 1949–1960): Đã điền đủ {sim_missing_count} điểm (4 điểm lẻ + 3 tháng 1953-08→10)",
+        fontweight="bold",
+    )
     axes[1].set_ylabel("Số hành khách")
     axes[1].grid(True, linestyle="--", alpha=0.35)
-    axes[1].legend(loc="upper left")
+    axes[1].legend(loc="upper left", ncol=2, fontsize=9)
+
+    zoom = slice("1952-11-01", "1954-06-01")
+    axes[2].plot(series.loc[zoom].index, series.loc[zoom].values, color="#222222", linestyle="--", marker="o", markersize=4, label="Giá trị thật")
+    axes[2].plot(s_ffill.loc[zoom].index, s_ffill.loc[zoom].values, color="#ff7f0e", linewidth=2, marker="s", markersize=4, label=f"Forward-fill (MAE={ffill_mae:.2f})")
+    axes[2].plot(s_interp.loc[zoom].index, s_interp.loc[zoom].values, color="#2ca02c", linewidth=2, marker="^", markersize=4, label=f"Interpolation (MAE={interp_mae:.2f})")
+    axes[2].set_title("Phóng to sau xử lý Missing (đoạn thiếu 3 tháng liên tiếp 1953-08 → 1953-10)", fontweight="bold")
+    axes[2].set_xlabel("Thời gian")
+    axes[2].set_ylabel("Số hành khách")
+    axes[2].grid(True, linestyle="--", alpha=0.35)
+    axes[2].legend(loc="upper left")
 
     fig.tight_layout()
     fig.savefig(missing_img, dpi=150, bbox_inches="tight")

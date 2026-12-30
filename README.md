@@ -23,6 +23,7 @@ du_an_time_series/
 │   │   ├── images/
 │   │   └── report/
 │   ├── logs/
+│   ├── notebooks/
 │   └── scripts/
 └── lab2/
     ├── data/raw/
@@ -31,6 +32,7 @@ du_an_time_series/
     │   ├── images/
     │   └── report/
     ├── logs/
+    ├── notebooks/
     └── scripts/
 ```
 

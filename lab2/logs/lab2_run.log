@@ -1,0 +1,17 @@
+2026-12-30 20:05:20 | INFO | === BẮT ĐẦU CHẠY TOÀN TRÌNH LAB 2 (7 MODULE TÁCH RIÊNG) ===
+2026-12-30 20:05:20 | INFO | Dataset 1: D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab2\data\raw\a10.csv | Dataset 2: D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab2\data\raw\airline-passengers.csv
+2026-12-30 20:05:21 | INFO | Bài 1 EDA hoàn thành: đã xuất D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab2\docs\images\01_a10_raw_series.png
+2026-12-30 20:05:21 | INFO | [BÀI 1 - EDA a10] n=204 (1991-07-01 -> 2008-06-01, missing=0) | min=2.8145, max=29.6654 | TB 1992=3.81 -> 2007=22.14 (5.82x) | đỉnh T1, đáy T2
+2026-12-30 20:05:21 | INFO | Bài 2 ADF hoàn thành: ADF=3.1452, p=1, crit(5%)=-2.8770 -> Không dừng
+2026-12-30 20:05:21 | INFO | [BÀI 2 - ADF GỐC] ADF=3.1452 | p=1 | crit(1%=-3.4656, 5%=-2.8770, 10%=-2.5750) -> Không dừng
+2026-12-30 20:05:21 | INFO | Bài 3 Sai phân & ADF hoàn thành: diff1 p=0.1167 | log_diff1 ADF=-4.5194 p=0.0001813 -> chọn d=1 (log(y))
+2026-12-30 20:05:21 | INFO | [BÀI 3 - SAI PHÂN] y.diff(1): ADF=-2.4952 p=0.1167 | log(y).diff(1): ADF=-4.5194 p=0.0001813 -> d=1 (log(y))
+2026-12-30 20:05:22 | INFO | [BÀI 4 - ACF/PACF] n=203 | CI 95%=±0.1376 | ACF vượt=9 | PACF vượt=10 | gợi ý=['ARIMA(1,1,1)', 'ARIMA(2,1,1)']
+2026-12-30 20:05:22 | INFO | Bài 5 ARIMA hoàn thành: chọn ARIMA(1, 1, 1) (AIC=-131.05, BIC=-121.79) | Test MAE=3.83, RMSE=4.87, MAPE=18.49% | LB p12=3.29e-24
+2026-12-30 20:05:22 | INFO | [BÀI 5 - ARIMA] Train=163 / Test=41 | chọn ARIMA(1, 1, 1) (AIC=-131.05, BIC=-121.79) | MAE=3.83 RMSE=4.87 MAPE=18.49% | Resid LB p12=3.29e-24
+2026-12-30 20:05:24 | INFO | Bài 6 (SARIMA) hoàn thành: SARIMA(1, 1, 0)(1, 1, 0, 12) (MAE=23.69, RMSE=30.22) vs ARIMA(1, 1, 1) (MAE=85.25, RMSE=97.50)
+2026-12-30 20:05:24 | INFO | [BÀI 6 - SARIMA] ADF gốc p=0.9919 -> d=1 p=0.0542 -> d=1,D=1,s=12 p=1.86e-28
+2026-12-30 20:05:24 | INFO | [BÀI 6 - SO SÁNH] SARIMA(1, 1, 0)(1, 1, 0, 12) (AIC=755.75, MAE=23.69, RMSE=30.22, MAPE=5.08%) vs ARIMA(1, 1, 1) (MAE=85.25, RMSE=97.50, MAPE=21.29%) | Resid LB p12=0.5556
+2026-12-30 20:05:24 | INFO | Bài 7 hoàn thành: HTML=D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab2\docs\report\bao_cao_lab2.html (2122.6 KB) | MD=D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab2\docs\report\acf_pacf_values.md (6.0 KB)
+2026-12-30 20:05:24 | INFO | [BÀI 7 - ĐẦU RA] HTML=D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab2\docs\report\bao_cao_lab2.html (2122.6 KB) | MD=D:\DH_GTVT\NĂM 3\PTDLCTGVDB\du_an_time_series\lab2\docs\report\acf_pacf_values.md (6.0 KB)
+2026-12-30 20:05:24 | INFO | === HOÀN TẤT TOÀN BỘ LAB 2 TRONG 3.93 GIÂY ===

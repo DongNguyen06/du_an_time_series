@@ -56,9 +56,12 @@ du_an_time_series/lab2/
 │   ├── description/
 │   │   ├── project_description.md     # Mô tả bài toán & phạm vi
 │   │   └── project_design.md          # Thiết kế giải pháp (tệp này)
-│   ├── images/                        # Biểu đồ PNG (01..08) sinh từ Bài 1–6
-│   └── report/bao_cao_lab2.html       # Báo cáo HTML tự chứa (nhúng Base64)
+│   ├── images/                        # 8 biểu đồ PNG (01..08) sinh từ Bài 1–6
+│   └── report/
+│       ├── bao_cao_lab2.html          # Báo cáo HTML 8 mục tự chứa (Base64 + bảng gập từng lag)
+│       └── acf_pacf_values.md         # Bảng số liệu chi tiết từng lag (132 dòng) cho toàn bộ hình ACF/PACF
 ├── logs/lab2_run.log                  # Nhật ký thực thi & tóm tắt số liệu
+├── notebooks/lab2_report.ipynb        # Notebook trình bày Bài 1–6 (tái sử dụng scripts/)
 └── scripts/
     ├── bai1_eda.py                    # Bài 1: EDA chuỗi a10.csv
     ├── bai2_adf.py                    # Bài 2: Kiểm định ADF trên chuỗi gốc a10.csv
@@ -72,12 +75,12 @@ du_an_time_series/lab2/
 
 ---
 
-## 6. HOW — Quy ước triển khai từng module *(số liệu thực đo sẽ cập nhật sau khi chạy `run_lab2.py`)*
+## 6. HOW — Chi tiết triển khai từng bước (kèm số liệu thực đo)
 
-1. **Bài 1 (`bai1_eda.py`):** Đọc `data/raw/a10.csv` (cột `date`, `value`), đặt `date` làm `DatetimeIndex`, vẽ `docs/images/01_a10_raw_series.png` và trả lời 3 câu hỏi (xu hướng, mùa vụ, khả năng dừng).
-2. **Bài 2 (`bai2_adf.py`):** Chạy `adfuller` trên chuỗi gốc `a10.csv`, in & trả về `ADF statistic`, `p-value`, ngưỡng tới hạn `1%/5%/10%`, kết luận Dừng/Không dừng và trả lời 3 câu hỏi về $H_0$, `p-value`.
-3. **Bài 3 (`bai3_diff_adf.py`):** Tính sai phân bậc 1 (`diff(1).dropna()`), vẽ `docs/images/02_a10_diff1.png`, chạy `adfuller` lần 2 và chốt giá trị `d`.
-4. **Bài 4 (`bai4_acf_pacf.py`):** Vẽ ACF & PACF của chuỗi đã dừng vào `docs/images/03_a10_acf_pacf_diff1.png`, xác định lag cắt cụt và đề xuất 1–2 bộ `(p, d, q)`.
-5. **Bài 5 (`bai5_arima.py`):** Chia `train 80% / test 20%` (không shuffle) ➔ fit 1–2 mô hình ARIMA (ghi `AIC`, `BIC`, trạng thái hội tụ) ➔ vẽ chẩn đoán phần dư `docs/images/04_a10_arima_residuals.png` (residual theo thời gian + ACF + Ljung-Box) ➔ dự báo trên tập test, vẽ `docs/images/05_a10_arima_forecast.png` (`Train / Test / Forecast`), tính `MAE`, `RMSE`, `MAPE` và trả lời đủ 9 câu hỏi của đề.
-6. **Bài 6 (`bai6_sarima.py` — Nâng cao):** Đọc `data/raw/airline-passengers.csv` (cột `Month`, `Passengers`) ➔ vẽ chuỗi gốc & sau sai phân thường + mùa vụ (`d=1, D=1, s=12`) vào `docs/images/06_ap_raw_and_diff.png` ➔ chạy ADF gốc & sau sai phân ➔ vẽ ACF/PACF vào `docs/images/07_ap_acf_pacf_diff.png` chọn `(p, q, P, Q)` ➔ chia `80/20`, fit `SARIMAX` và 1 mô hình `ARIMA` đối chiếu ➔ vẽ so sánh dự báo `docs/images/08_ap_sarima_vs_arima.png` kèm bảng `MAE`, `RMSE`, `MAPE`.
-7. **Bài 7 & Toàn trình (`bai7_report.py`, `run_lab2.py`):** Gọi nối tiếp `bai1..bai6`, ghi toàn bộ kết quả vào `logs/lab2_run.log`, nhúng Base64 đủ `01..08` ảnh PNG vào `docs/report/bao_cao_lab2.html`.
+1. **Bài 1 (`bai1_eda.py`):** Đọc `data/raw/a10.csv` (`204` tháng, `1991-07-01 → 2008-06-01`, `0` thiếu, `min = 2.8145`, `max = 29.6654`, TB năm `1992 = 3.81 → 2007 = 22.14` gấp `5.82×`, đỉnh `T1`, đáy `T2`, mùa vụ nhân) ➔ xuất `docs/images/01_a10_raw_series.png`.
+2. **Bài 2 (`bai2_adf.py`):** Kiểm định ADF chuỗi gốc `a10.csv` ➔ `ADF = 3.1452`, `p = 1.0`, `Critical Values` (`1% = -3.4656`, `5% = -2.8770`, `10% = -2.5750`) ➔ kết luận **không dừng**.
+3. **Bài 3 (`bai3_diff_adf.py`):** Sai phân bậc 1 `y.diff(1)` chưa dừng ở 5% (`ADF = -2.4952`, `p = 0.1167`) do biên độ phình to; sau biến đổi `log(y).diff(1)` chuỗi đạt tính dừng rõ rệt (`ADF = -4.5194`, `p = 0.0001813`) ➔ chốt `d = 1` trên `log(y)` ➔ xuất `docs/images/02_a10_diff1.png`.
+4. **Bài 4 (`bai4_acf_pacf.py`):** Vẽ ACF & PACF của `log(a10).diff(1)` (`n = 203`, ngưỡng 95% cố định `±0.1376`) ➔ `9/36` lag ACF và `10/36` lag PACF vượt ngưỡng (vùng lag ngắn cắt cụt sau `lag 1 = -0.3075`, đỉnh mùa vụ mạnh tại `lag 12 = +0.8203`, `24`, `36`) ➔ đề xuất `ARIMA(1,1,1)` và `ARIMA(2,1,1)` ➔ xuất `docs/images/03_a10_acf_pacf_diff1.png`.
+5. **Bài 5 (`bai5_arima.py`):** Chia `train 80% (163 tháng) / test 20% (41 tháng)` không shuffle trên `log(y)` ➔ chọn `ARIMA(1,1,1)` (`AIC = -131.05`, `BIC = -121.79`, tốt hơn `ARIMA(2,1,1)` `AIC = -129.53`), quy đổi `exp()` về thang gốc đạt `MAE = 3.83`, `RMSE = 4.87`, `MAPE = 18.49%`; phần dư còn tự tương quan mùa vụ mạnh (`3/36` lag vượt tại `12, 24, 36`, Ljung-Box `p(12) = 3.29e-24`) ➔ xuất `04_a10_arima_residuals.png`, `05_a10_arima_forecast.png`.
+6. **Bài 6 (`bai6_sarima.py` — Nâng cao):** Trên `airline-passengers.csv` (`144` tháng, `train 115 / test 29`): ADF gốc `p = 0.9919` ➔ `d = 1` `p = 0.0542` ➔ `d = 1, D = 1, s = 12` `ADF = -15.5956`, `p = 1.86e-28` (dừng mạnh); chọn `SARIMA(1,1,0)(1,1,0,12)` (`AIC = 755.75`, `BIC = 763.63`, phần dư đạt White Noise `Ljung-Box p(12) = 0.5556`) đạt `MAE = 23.69`, `RMSE = 30.22`, `MAPE = 5.08%`, vượt trội `ARIMA(1,1,1)` (`MAE = 85.25`, `RMSE = 97.50`, `MAPE = 21.29%` — giảm `72.21%` MAE, `69.01%` RMSE) ➔ xuất `06_ap_raw_and_diff.png`, `07_ap_acf_pacf_diff.png`, `08_ap_sarima_vs_arima.png`.
+7. **Bài 7 & Toàn trình (`bai7_report.py`, `run_lab2.py`):** Chạy 1 lệnh `python lab2/scripts/run_lab2.py` (~`4.67` giây) ghi nhật ký tại `logs/lab2_run.log`, xuất báo cáo HTML 8 mục tự chứa `docs/report/bao_cao_lab2.html` (`2,121.3 KB`, nhúng Base64 đủ `8` ảnh + `4` bảng `<details>`) và bảng số liệu chi tiết từng lag `docs/report/acf_pacf_values.md` (`132` dòng lag).

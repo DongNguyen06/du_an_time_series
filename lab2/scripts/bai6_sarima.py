@@ -41,7 +41,7 @@ SARIMA_CANDIDATES = [
     ((1, 1, 1), (0, 1, 1, SEASONAL_PERIOD)),
     ((1, 1, 1), (1, 1, 1, SEASONAL_PERIOD)),
 ]
-ARIMA_BASELINE_ORDER = (1, 1, 1)
+ARIMA_CANDIDATES = [(1, 1, 0), (0, 1, 1), (1, 1, 1)]
 
 plt.rcParams["font.family"] = "DejaVu Sans"
 plt.rcParams["axes.unicode_minus"] = False
@@ -236,23 +236,34 @@ def run(
                 best_fit = fit
                 best_spec = row
 
-        # Bước 7: Fit ARIMA cơ sở không mùa vụ trên cùng tập train để so sánh
-        arima_fit = ARIMA(train, order=ARIMA_BASELINE_ORDER).fit()
+        # Bước 7: Fit đủ 3 ARIMA cơ sở ứng với các bậc (p, d, q) của SARIMA và chọn bản AIC thấp nhất
+        arima_rows = []
+        arima_fit = None
+        arima_summary = None
+        best_arima_aic = float("inf")
+        for order in ARIMA_CANDIDATES:
+            fit_a = ARIMA(train, order=order).fit()
+            pred_a = fit_a.forecast(steps=len(test))
+            metrics_a = _eval_metrics(test, pred_a)
+            row_a = {
+                "model": f"ARIMA{order}",
+                "order": list(order),
+                "converged": bool(fit_a.mle_retvals.get("converged", False)),
+                "aic": round(float(fit_a.aic), 2),
+                "bic": round(float(fit_a.bic), 2),
+                **metrics_a,
+            }
+            arima_rows.append(row_a)
+            if fit_a.aic < best_arima_aic:
+                best_arima_aic = float(fit_a.aic)
+                arima_fit = fit_a
+                arima_summary = row_a
 
     sarima_fc_obj = best_fit.get_forecast(steps=len(test))
     sarima_pred = sarima_fc_obj.predicted_mean
     sarima_ci = sarima_fc_obj.conf_int(alpha=0.05)
 
     arima_pred = arima_fit.forecast(steps=len(test))
-    arima_metrics = _eval_metrics(test, arima_pred)
-    arima_summary = {
-        "model": f"ARIMA{ARIMA_BASELINE_ORDER}",
-        "order": list(ARIMA_BASELINE_ORDER),
-        "converged": bool(arima_fit.mle_retvals.get("converged", False)),
-        "aic": round(float(arima_fit.aic), 2),
-        "bic": round(float(arima_fit.bic), 2),
-        **arima_metrics,
-    }
 
     # Chẩn đoán phần dư SARIMA (bỏ d + D*s = 13 điểm khởi tạo ban đầu)
     burn_in = 1 + SEASONAL_PERIOD
@@ -377,6 +388,7 @@ def run(
         },
         "sarima_candidates": candidate_rows,
         "best_sarima": best_spec,
+        "arima_candidates": arima_rows,
         "arima_baseline": arima_summary,
         "comparison": {
             "mae_improve_pct": mae_improve_pct,
@@ -467,7 +479,7 @@ def main() -> None:
 
     print("\n3. Đối chiếu các ứng viên SARIMA và ARIMA cơ sở:")
     print(f"   {'Mô hình':30s} | {'Hội tụ':6s} | {'AIC':8s} | {'BIC':8s} | {'MAE':6s} | {'RMSE':6s} | {'MAPE':6s}")
-    for row in res["sarima_candidates"] + [ar]:
+    for row in res["sarima_candidates"] + res["arima_candidates"]:
         mark = " *" if row["model"] == best["model"] else ""
         print(
             f"   {row['model'] + mark:30s} | {str(row['converged']):6s} | "

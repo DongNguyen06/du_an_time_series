@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 
 import matplotlib
@@ -144,6 +145,11 @@ def run(data_path=DATA_PATH, images_dir=IMAGES_DIR, logger=None):
     rolling_mean, rolling_std = plot_raw_series(series, output_path=img_path)
 
     metrics = compute_eda_metrics(series, rolling_mean, rolling_std)
+    info_buf = StringIO()
+    df.info(buf=info_buf)
+    metrics["head_text"] = df.head(5).to_string()
+    metrics["info_text"] = info_buf.getvalue().strip()
+    metrics["describe_text"] = df.describe().to_string()
     answers = build_answers(metrics)
 
     result = {
@@ -172,6 +178,12 @@ if __name__ == "__main__":
     print(f"- Rolling Mean (12T): {m['rolling_mean_start']} -> {m['rolling_mean_end']}")
     print(f"- Rolling Std (12T): {m['rolling_std_start']} -> {m['rolling_std_end']}")
     print(f"- Cao điểm TB: Tháng {m['peak_month']} ({m['peak_month_avg']}) | Thấp điểm TB: Tháng {m['trough_month']} ({m['trough_month_avg']})")
+    print("\n=== XEM TRƯỚC DỮ LIỆU SAU KHI ĐẶT DATE LÀM INDEX (head 5) ===")
+    print(m["head_text"])
+    print("\n=== THÔNG TIN CẤU TRÚC (df.info) ===")
+    print(m["info_text"])
+    print("\n=== THỐNG KÊ MÔ TẢ (df.describe) ===")
+    print(m["describe_text"])
     print("\n=== TRẢ LỜI CÂU HỎI ===")
     print(f"1. Chuỗi có xu hướng không?\n   {a['xu_huong']}")
     print(f"2. Có dấu hiệu mùa vụ không?\n   {a['mua_vu']}")

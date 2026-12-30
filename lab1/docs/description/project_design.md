@@ -54,8 +54,11 @@ du_an_time_series/lab1/
 │   │   ├── project_description.md       # Mô tả bài toán & phạm vi
 │   │   └── project_design.md            # Thiết kế giải pháp (tệp này)
 │   ├── images/                          # 10 biểu đồ PNG (01..10) sinh từ Bài 1–5
-│   └── report/bao_cao_lab1.html         # Báo cáo HTML 7 mục tự chứa (Base64)
+│   └── report/
+│       ├── bao_cao_lab1.html            # Báo cáo HTML 7 mục tự chứa (Base64 + bảng gập từng lag)
+│       └── acf_pacf_values.md           # Bảng số liệu chi tiết từng lag (116 dòng) cho Bài 1–3
 ├── logs/lab1_run.log                    # Nhật ký thực thi & tóm tắt số liệu
+├── notebooks/lab1_report.ipynb          # Notebook trình bày Bài 1–5 (tái sử dụng scripts/)
 └── scripts/
     ├── bai1_acf_pacf.py                 # Bài 1: Tải dữ liệu & ACF/PACF (40 lags)
     ├── bai2_white_noise.py              # Bài 2: White Noise (1.000 điểm) vs AirPassengers
@@ -76,4 +79,4 @@ du_an_time_series/lab1/
    - *Missing:* Giả lập `7` điểm `NaN` (`4` điểm lẻ + `1` đoạn 3 tháng `1953-08 → 1953-10`) ➔ `ffill` đạt `MAE = 23.71`, `RMSE = 28.30`; `interpolate(method='time')` vượt trội với `MAE = 14.82`, `RMSE = 16.78` ➔ xuất `06_missing_handling.png`.
    - *Outliers:* Dữ liệu gốc ghi nhận `0` outlier theo cả 3 cách (Z-score, IQR, Rolling `w=12`); trên bản sao chèn `2` spike (`1952-05`, `1957-05`, `×1.6`), Z-score & IQR bỏ sót (`0/2`) còn Rolling (12 tháng láng giềng, `±3·std`) bắt chính xác `2/2`, sau nội suy đạt `MAE = 22.80` ➔ xuất `07_outliers_before_after.png`.
 5. **Bài 5 (`bai5_visualization.py`):** Trung bình năm tăng `126.67 (1949) → 476.17 (1960)` (`3.76×`, `CAGR = 12.79%`); Rolling (`window = 12`) có mean `126.67 → 476.17`, std `13.72 → 77.74`; cao điểm Tháng `7` (`351.33`) & `8` (`351.08`), thấp điểm Tháng `11` (`232.83`), năm tăng YoY chậm nhất là `1958` (`+3.42%`) ➔ xuất `08_rolling_mean_std.png`, `09_seasonal_plot.png`, `10_heatmap_seasonality.png`.
-6. **Bài 6 (`bai6_report.py` & `run_lab1.py`):** Chạy 1 lệnh `python lab1/scripts/run_lab1.py` gọi nối tiếp 6 module, ghi nhật ký vào `logs/lab1_run.log`, mã hóa Base64 đủ `10` ảnh PNG và xuất báo cáo HTML 7 mục tại `docs/report/bao_cao_lab1.html`.
+6. **Bài 6 (`bai6_report.py` & `run_lab1.py`):** Chạy 1 lệnh `python lab1/scripts/run_lab1.py` gọi nối tiếp 6 module, ghi nhật ký vào `logs/lab1_run.log`, mã hóa Base64 đủ `10` ảnh PNG vào `docs/report/bao_cao_lab1.html` (kèm `3` bảng gập `<details>`) và xuất bảng số liệu từng lag `docs/report/acf_pacf_values.md` (`116` dòng lag).

@@ -139,6 +139,7 @@ def run(
         "columns": data.columns.tolist(),
         "head_text": data.head(5).to_string(index=False),
         "info_text": info_buf.getvalue().strip(),
+        "describe_text": indexed_df.describe().to_string(),
         "missing_raw": {k: int(v) for k, v in data.isna().sum().items()},
         "count": int(series.count()),
         "start_date": series.index.min().strftime("%Y-%m"),
@@ -194,6 +195,8 @@ def main() -> None:
     print(ds["head_text"])
     print("\nThông tin bảng dữ liệu (info):")
     print(ds["info_text"])
+    print("\nThống kê mô tả (describe):")
+    print(ds["describe_text"])
     print(
         f"\nThống kê: n={ds['count']} ({ds['start_date']} -> {ds['end_date']}, freq={ds['freq']}) | "
         f"min={ds['min']} ({ds['min_date']}) | max={ds['max']} ({ds['max_date']}) | "
